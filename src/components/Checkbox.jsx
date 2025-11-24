@@ -1,10 +1,18 @@
-const Checkbox = ({ checked, onChange, label, id }) => {
+const Checkbox = ({ checked, onChange, label, id, isFirst = false }) => {
   return (
     <label
       htmlFor={id}
-      className="flex items-center gap-3 cursor-pointer group"
+      className="flex flex-row justify-between items-center pl-[22px] pr-[15px] py-[8px] gap-[5px] w-[370px] h-[42px] bg-white cursor-pointer group"
     >
-      <div className="relative">
+      {label && (
+        <span
+          className="text-[14px] leading-[130%] font-normal text-black flex items-center"
+          style={{ fontFamily: 'Montserrat' }}
+        >
+          {label}
+        </span>
+      )}
+      <div className="relative w-[35px] h-[35px]">
         <input
           type="checkbox"
           id={id}
@@ -14,24 +22,30 @@ const Checkbox = ({ checked, onChange, label, id }) => {
         />
         <div
           className={`
-            w-5 h-5 border-2 rounded
+            w-[35px] h-[35px] border rounded-md
             transition-all duration-200
             flex items-center justify-center
+            relative
             ${
               checked
                 ? 'bg-blue border-blue'
-                : 'bg-white border-gray-main group-hover:border-blue'
+                : 'bg-white border-gray-main group-hover:border-blue opacity-60'
             }
             group-focus-within:ring-2 group-focus-within:ring-blue group-focus-within:ring-offset-1
           `}
+          style={{ borderWidth: '1px', borderRadius: '6px' }}
         >
           {checked && (
             <svg
-              className="w-3 h-3 text-white"
+              className="text-white"
+              style={{ 
+                width: '12px', 
+                height: '12px'
+              }}
               fill="none"
               strokeLinecap="round"
               strokeLinejoin="round"
-              strokeWidth="2"
+              strokeWidth="1.5"
               viewBox="0 0 24 24"
               stroke="currentColor"
             >
@@ -40,17 +54,6 @@ const Checkbox = ({ checked, onChange, label, id }) => {
           )}
         </div>
       </div>
-      {label && (
-        <span
-          className={`
-            text-base leading-normal
-            transition-colors duration-200
-            ${checked ? 'text-black' : 'text-text-gray'}
-          `}
-        >
-          {label}
-        </span>
-      )}
     </label>
   )
 }

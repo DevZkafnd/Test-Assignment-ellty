@@ -27,19 +27,21 @@ const Modal = () => {
   ]
 
   return (
-    <div className="bg-white rounded-lg border border-gray-lighter w-full max-w-[578px] min-h-[794px] p-6 flex flex-col">
-      <div className="flex flex-col gap-4 flex-grow">
-        {pages.map((page) => (
-          <Checkbox
-            key={page.id}
-            id={page.id}
-            label={page.label}
-            checked={selectedPages[page.id]}
-            onChange={() => handleCheckboxChange(page.id)}
-          />
-        ))}
+    <div className="bg-white w-[370px] bg-white border border-gray-active rounded-md shadow-[0px_0px_4px_rgba(20,20,20,0.1),0px_8px_15px_rgba(20,20,20,0.12)] flex flex-col py-[10px]">
+      {pages.map((page, index) => (
+        <Checkbox
+          key={page.id}
+          id={page.id}
+          label={page.label}
+          checked={selectedPages[page.id]}
+          onChange={() => handleCheckboxChange(page.id)}
+          isFirst={index === 0}
+        />
+      ))}
+      <div className="flex flex-row items-start px-[15px] py-[10px] gap-[10px] w-[370px] h-[20px]">
+        <div className="w-[340px] h-0 border-[0.7px] border-gray-main"></div>
       </div>
-      <div className="flex justify-end mt-auto pt-6">
+      <div className="flex flex-col items-start px-[15px] py-[10px] gap-[10px] w-[370px] h-[60px]">
         <Button>Done</Button>
       </div>
     </div>
